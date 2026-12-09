@@ -24,6 +24,30 @@
           "value": "两条不等式把扰动统一按原状态的广义纯度归一化，检验在一个子系统上忽略测量结果的投影测量是否会增大另一侧固定测量的扰动。若成立，则在整个 Tsallis 指标区间满足原文第 II.D 节所给的关联三角不等式充分条件。"
         }
       },
+      "review": {
+        "boundary_cases": "The interval excludes the von Neumann limit at q = 1 and the Tsallis case q = 2 established after Eq. (43). Singular density matrices are included because q is positive, and zero-dimensional tensor spaces admit no trace-one matrix. One-dimensional factors are allowed.",
+        "correspondence": {
+          "conclusion": "The Lean conjunction places the B weight on the first inequality and the A weight on the second. Each weight is computed from the unmeasured input, and the right side is the corresponding disturbance on that input.",
+          "correspondence": "Unitary columns enumerate orthonormal bases and their outer products enumerate the complete rank-one projector families. Matrix Kronecker products and sums reproduce the unread channels of Eqs. (15) and (16).",
+          "definitions": "The target uses the real trace of the continuous functional calculus power for generalized purity. At s = 1 the source entropy, disturbance and weight give the displayed trace formulas.",
+          "hypotheses": "Both local spaces are arbitrary finite complex Hilbert spaces, the input is positive semidefinite with trace one, both measurements range over complete rank-one projective measurements, and q is strictly between 1 and 2.",
+          "reviewer": "site-review-veV_3ml9Pkj8IxldSe5LrgTNhsClPbtnVQu0sMSvJys",
+          "scope": "The all-dimensions formulation follows the setting of §§II.B and II.D. The Figure 1 caption reports a numerical observation on random two-qubit states and supplies the choice of interval. Proposition ownership stays with the paper authors for the inequalities and the reported observation.",
+          "source_statement": "The final sentence of the Figure 1 caption identifies the Tsallis interval. Equations (39) and (40) in §II.D supply the fixed-measurement claims, and §II.B supplies the finite-dimensional setting."
+        },
+        "dependencies": "The target uses Mathlib matrix operations, finite sums, unitary groups and continuous functional calculus. Its source dependence is Eqs. (2), (15)–(18), the weight following (31), and Eqs. (39)–(40).",
+        "domains": "The finite coordinate types model arbitrary finite dimensions of both complex local spaces. The space for the density matrix is indexed by their Cartesian product, and the two local unitaries are independently quantified.",
+        "evidence": {
+          "audit_sha256": "2fa22e5edbc1c3fec09bad178f03a6ea67a8dcf36e34f1a928115dc46430fe3b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4d6370764ec53a5cf1257c336ac3aef5df55af58672106ce2249f630fe66cc94"
+        },
+        "nonvacuity": "For any q in the open interval, a rank-one basis state on two nonempty finite factors meets positivity and trace one, and the identity unitaries give complete measurements. The purity of every original or measured state is strictly positive because positivity and trace one leave a positive eigenvalue.",
+        "preparer": "site-publication-dfdb2810cb3d608c1414f900ec26f1d875eb93c2",
+        "reviewer": "site-review-veV_3ml9Pkj8IxldSe5LrgTNhsClPbtnVQu0sMSvJys",
+        "source_sha256": "7874dca6756e8f799845a881cf6fd42f04a50cb3009ed27829a9d9c704cac068",
+        "target_digest": "89e237ef7de189804ac285b1f08519e2580e489aacf1e0911a60906221754eb7"
+      },
       "source": {
         "authors": [
           "G. M. Bosyk",
@@ -38,7 +62,7 @@
         "revision": "dfdb2810cb3d608c1414f900ec26f1d875eb93c2",
         "sha256": "7874dca6756e8f799845a881cf6fd42f04a50cb3009ed27829a9d9c704cac068"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "89e237ef7de189804ac285b1f08519e2580e489aacf1e0911a60906221754eb7"
     }
   }
