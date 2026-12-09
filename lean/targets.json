@@ -9,5 +9,37 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-175121-F060-BosykTsallisWeightedLocalContractivity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a density operator $\\sigma$, use spectral powers in the following definitions. Here $\\Phi$ denotes a local projective measurement channel and $S_q$ is the Tsallis entropy.\n\n$$\nT_q(\\sigma)=\\operatorname{Tr}(\\sigma^q),\\qquad S_q(\\sigma)=\\frac{T_q(\\sigma)-1}{1-q},\n\\qquad\nD_q^\\Phi(\\sigma)=\\frac{S_q(\\Phi(\\sigma))-S_q(\\sigma)}{T_q(\\sigma)},\\qquad\n\\pi_q^\\Phi(\\sigma)=\\frac{T_q(\\Phi(\\sigma))}{T_q(\\sigma)}.\n$$\n\nFor complete rank-one orthogonal projector families $(P_i)_i$ on $H_A$ and $(Q_j)_j$ on $H_B$, define the two channels by summing over all outcomes, without postselection.\n\n$$\n\\Pi^A(X)=\\sum_i(P_i\\otimes I_B)X(P_i\\otimes I_B),\\qquad\n\\Pi^B(X)=\\sum_j(I_A\\otimes Q_j)X(I_A\\otimes Q_j).\n$$\n\nDo both weighted local contractivity inequalities hold for every real $q\\in(1,2)$, every bipartite density operator $\\rho$ in arbitrary finite local dimensions, and every such pair of projective measurements?\n\n$$\n\\begin{aligned}\n\\pi_q^{\\Pi^B}(\\rho)\\,D_q^{\\Pi^A}(\\Pi^B(\\rho)) &\\le D_q^{\\Pi^A}(\\rho),\\\\\n\\pi_q^{\\Pi^A}(\\rho)\\,D_q^{\\Pi^B}(\\Pi^A(\\rho)) &\\le D_q^{\\Pi^B}(\\rho).\n\\end{aligned}\n$$",
+          "title": "Weighted local contractivity of Tsallis disturbances for 1 < q < 2",
+          "value": "The inequalities ask whether an unread measurement on one subsystem can increase the disturbance due to a fixed measurement on the other, after expressing both in units of the original state's generalized purity. A positive answer gives the sufficient condition in §II.D for the correlation triangle inequality throughout this Tsallis interval."
+        },
+        "zh": {
+          "statement": "对密度算子 $\\sigma$，用谱幂作如下定义。其中 $\\Phi$ 表示局域投影测量信道，$S_q$ 为 Tsallis 熵。\n\n$$\nT_q(\\sigma)=\\operatorname{Tr}(\\sigma^q),\\qquad S_q(\\sigma)=\\frac{T_q(\\sigma)-1}{1-q},\n\\qquad\nD_q^\\Phi(\\sigma)=\\frac{S_q(\\Phi(\\sigma))-S_q(\\sigma)}{T_q(\\sigma)},\\qquad\n\\pi_q^\\Phi(\\sigma)=\\frac{T_q(\\Phi(\\sigma))}{T_q(\\sigma)}.\n$$\n\n设 $(P_i)_i$ 和 $(Q_j)_j$ 分别是 $H_A$ 和 $H_B$ 上的完备秩一正交投影族。对所有测量结果求和，不作后选择，得到两个信道。\n\n$$\n\\Pi^A(X)=\\sum_i(P_i\\otimes I_B)X(P_i\\otimes I_B),\\qquad\n\\Pi^B(X)=\\sum_j(I_A\\otimes Q_j)X(I_A\\otimes Q_j).\n$$\n\n对每个实数 $q\\in(1,2)$、任意有限局域维数的二体密度算子 $\\rho$ 和任意一对这样的局域投影测量，以下两条加权局域收缩不等式是否都成立？\n\n$$\n\\begin{aligned}\n\\pi_q^{\\Pi^B}(\\rho)\\,D_q^{\\Pi^A}(\\Pi^B(\\rho)) &\\le D_q^{\\Pi^A}(\\rho),\\\\\n\\pi_q^{\\Pi^A}(\\rho)\\,D_q^{\\Pi^B}(\\Pi^A(\\rho)) &\\le D_q^{\\Pi^B}(\\rho).\n\\end{aligned}\n$$",
+          "title": "1 < q < 2 时 Tsallis 扰动的加权局域收缩性",
+          "value": "两条不等式把扰动统一按原状态的广义纯度归一化，检验在一个子系统上忽略测量结果的投影测量是否会增大另一侧固定测量的扰动。若成立，则在整个 Tsallis 指标区间满足原文第 II.D 节所给的关联三角不等式充分条件。"
+        }
+      },
+      "source": {
+        "authors": [
+          "G. M. Bosyk",
+          "G. Bellomo",
+          "S. Zozor",
+          "M. Portesi",
+          "P. W. Lamberti"
+        ],
+        "locator": "p. 8, Fig. 1 caption, last sentence, and shaded region of the left panel. “Interestingly, in the Tsallis case we have been unable to find a counterexample to the mentioned contractivity for q ∈ (1, 2) (shaded region of the left figure).” The inequalities are Eqs. (39)–(40) in §II.D, p. 7.",
+        "path": "README.md",
+        "prior_credit": "Bosyk, Bellomo, Zozor, Portesi and Lamberti formulated the two inequalities in §II.D. They derived the von Neumann case from relative-entropy contractivity and the Tsallis q = 2 case from Hilbert–Schmidt contractivity under projective measurements, citing refs. [39] and [40]. Figure 1 reports a numerical test on random two-qubit states and local projective measurements with no counterexample observed for Tsallis indices 1 < q < 2.",
+        "revision": "dfdb2810cb3d608c1414f900ec26f1d875eb93c2",
+        "sha256": "7874dca6756e8f799845a881cf6fd42f04a50cb3009ed27829a9d9c704cac068"
+      },
+      "state": "preparing",
+      "target_digest": "89e237ef7de189804ac285b1f08519e2580e489aacf1e0911a60906221754eb7"
+    }
+  }
 }
