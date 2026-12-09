@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero eigenvalues are permitted for positive q. The singular entropy denominator at q = 1 is outside the interval.",
+      "clause": "tsallis-entropy",
+      "conclusion": "The formula computes the q-power trace and subtracts one before dividing by 1 minus q, in the order printed in Eq. (2).",
+      "definitions": "Continuous functional calculus evaluates the real power of each eigenvalue. Its matrix trace is real on the positive semidefinite input, so taking the real part preserves it.",
+      "dependencies": "Mathlib continuous functional calculus and matrix trace implement the spectral expression in the frozen target.",
+      "hypotheses": "The state domain supplies positive semidefiniteness and trace one, and the interval supplies positivity of q and a nonzero entropy denominator.",
+      "nonvacuity": "A rank-one density operator has generalized purity one for every admissible q and is admitted by the definitions.",
+      "quantifiers": "The spectral trace and entropy formulas apply to every density operator encountered at each admissible real q.",
+      "scope_and_credit": "Bosyk et al. use the Tsallis s = 1 specialization of unified entropy in §II.A, Eq. (2).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A measurement fixing its input makes the entropy difference zero. Rank deficiency remains allowed and does not make the purity vanish.",
+      "clause": "disturbance",
+      "conclusion": "The numerator is the output entropy minus the input entropy. Division uses the generalized purity of the input to that particular disturbance.",
+      "definitions": "The argument called measured is the output of the named channel. The argument called original is that channel’s own input.",
+      "dependencies": "This definition uses the frozen entropy and purity functions and the source normalization in Eq. (18).",
+      "hypotheses": "Every relevant channel input is positive semidefinite with trace one because a complete unread projective measurement preserves both conditions.",
+      "nonvacuity": "Each density operator has a positive eigenvalue, so the denominator in the disturbance is positive even after a prior local measurement.",
+      "quantifiers": "The same disturbance definition is used with the original density operator and with either once-measured density operator.",
+      "scope_and_credit": "Equation (18) defines a fixed-measurement disturbance. Equation (19) introduces a separate minimization used for correlations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the channel leaves the input unchanged, the two purities agree and the weight equals one.",
+      "clause": "weight",
+      "conclusion": "The frozen weight has the output purity in the numerator and the input purity in the denominator as shown after Eq. (31).",
+      "definitions": "The weight is the purity of the once-measured state divided by the purity of the original state, specializing the source exponent s to one.",
+      "dependencies": "The weight uses the same frozen purity function as the disturbance, with the current measurement output supplied first.",
+      "hypotheses": "The original and once-measured states are positive semidefinite with trace one, so their generalized purities are positive.",
+      "nonvacuity": "Trace one ensures that the purity in the denominator is positive for states of any admitted finite dimension.",
+      "quantifiers": "For each original state and each pair of bases, one weight is evaluated for the A channel and the other for the B channel.",
+      "scope_and_credit": "The definition is the weight following Eqs. (30)–(31) in §II.D. In each comparison it belongs to the first channel applied.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a one-dimensional local factor the corresponding family consists of its identity projector and the channel acts as the identity.",
+      "clause": "unread-local-measurements",
+      "conclusion": "The two sums apply all products P X P with the specified tensor factor on each side, preserving the full unread outcomes in Eqs. (15)–(16).",
+      "definitions": "The outer product of each column with its conjugate gives the rank-one projector. The Kronecker factor on the other subsystem is its identity matrix.",
+      "dependencies": "This correspondence uses the outer product, adjoint, Kronecker product and finite sum on Mathlib matrices.",
+      "hypotheses": "Unitarity forces orthonormal columns and completeness, and every complete orthogonal rank-one projector family is obtained by choosing unit vectors in its ranges.",
+      "nonvacuity": "The identity unitaries exist for all admissible coordinate types, yielding the standard coordinate-basis projectors.",
+      "quantifiers": "The target ranges over independent unitaries in both local coordinate spaces, giving every pair of local orthonormal bases.",
+      "scope_and_credit": "The source gives these channels in Eqs. (15) and (16) and their commuting composition in Eq. (17).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints are excluded by strict inequalities. Empty factors cannot support trace one, while dimension one and singular density operators remain admissible.",
+      "clause": "quantified-domain",
+      "conclusion": "The premises apply to a universal assertion containing both weighted inequalities. The parameter s is fixed to one directly in the preceding definitions.",
+      "definitions": "Finite types with decidable equality give coordinate sets for the local complex Hilbert spaces, and the matrix on their product models the tensor-product operator.",
+      "dependencies": "The domain follows the density operator convention in §II.A, the tensor setting in §II.B and the Tsallis interval in the Fig. 1 caption.",
+      "hypotheses": "The two state premises encode positive semidefiniteness and complex trace one. The rank-one orthogonal families summing to identity are represented by unitary columns.",
+      "nonvacuity": "The identity local bases and a standard basis rank-one density matrix supply state and measurement data at q = 3/2.",
+      "quantifiers": "The binders range over all real q strictly between 1 and 2, both finite coordinate types, every relevant density matrix and both independent local unitaries.",
+      "scope_and_credit": "The finite-dimensional universal scope follows the source setting for Eqs. (39)–(40). The numerical figure samples only two-qubit states.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the B channel fixes ρ, the weight is one and the two A disturbances agree, giving equality.",
+      "clause": "first-inequality-b-then-a",
+      "conclusion": "The product of the B weight and the A disturbance after B is bounded above by the A disturbance on ρ, matching Eq. (39).",
+      "definitions": "The frozen state ρB is obtained from the original state by B, and ρAfterBA is obtained from ρB by the fixed A channel.",
+      "dependencies": "The first comparison uses the weight following Eq. (31) and the two channels of Eqs. (15)–(16), with the disturbance defined by Eq. (18).",
+      "hypotheses": "The weight is computed from ρB and ρ. The disturbance on the left uses ρB as input, and the baseline on the right uses ρ as input.",
+      "nonvacuity": "At a density matrix diagonal in the chosen product basis all denominators are still positive and the comparison evaluates to equality.",
+      "quantifiers": "For every permitted state, index and pair of measurements, the first conjunct tests A disturbance after the fixed B measurement.",
+      "scope_and_credit": "Equation (39) and its instance (41) supply the B superscript on the weight. The caption display prints A on that weight and its argument still describes a B measurement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the A channel fixes ρ, the weight equals one and the left and right B disturbances agree.",
+      "clause": "second-inequality-a-then-b",
+      "conclusion": "The weighted B disturbance after A is at most the B disturbance on the original state, matching Eq. (40) and its instance (42).",
+      "definitions": "The frozen state ρA is obtained by A, and ρAfterAB is obtained by applying the fixed B channel to ρA.",
+      "dependencies": "The second comparison uses the same frozen entropy and normalizations as the first, with the local tensor factors exchanged.",
+      "hypotheses": "The A weight uses the pair ρA and ρ, while the two B disturbances use inputs ρA and ρ respectively.",
+      "nonvacuity": "A rank-one product basis state provides a valid input with positivity of purity even if the matrix is singular.",
+      "quantifiers": "The second conjunct ranges over the same original state, index and two independently chosen projective measurements.",
+      "scope_and_credit": "The source uses its two fixed-measurement comparisons to derive Eq. (38) through Eqs. (41)–(43). The target retains both comparisons explicitly.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4d6370764ec53a5cf1257c336ac3aef5df55af58672106ce2249f630fe66cc94",
+  "repository": "lean4human/L4H-20261209-175121-F060-BosykTsallisWeightedLocalContractivity",
+  "reviewer_operation": "site-review-veV_3ml9Pkj8IxldSe5LrgTNhsClPbtnVQu0sMSvJys",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript preserves the Tsallis specialization of Eq. (2), the finite density-operator setting and complete unread channels of §II.B, the disturbance in Eq. (18), the weight following Eq. (31), and both inequalities (39)–(40). Their order and directions agree with (41)–(42), with local basis labels implicit in the manuscript notation. The interval comes from the Figure 1 caption. The paper quantifies the equations in the general setting, while its figure reports only two-qubit samples. The weight in the first inequality follows Eq. (39), which labels it B. The caption display labels it A even though its disturbance argument is the B-measured state. The endpoints and the separate optimized-correlation question of Eq. (38) are identified in the paper and have distinct scopes.",
+  "source_digest": "7874dca6756e8f799845a881cf6fd42f04a50cb3009ed27829a9d9c704cac068",
+  "target_id": "proposition"
+}
