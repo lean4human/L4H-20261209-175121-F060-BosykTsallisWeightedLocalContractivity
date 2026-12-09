@@ -1,0 +1,115 @@
+{
+  "clauses": [
+    {
+      "excerpt": "T_q(\\sigma)=\\operatorname{Tr}(\\sigma^q),\\qquad S_q(\\sigma)=\\frac{T_q(\\sigma)-1}{1-q},",
+      "id": "tsallis-entropy",
+      "lean_fragment": "  (cfc (fun t : ℝ => t ^ q) σ).trace.re\n\nnoncomputable def TsallisWeightedContractivity.entropy {α : Type}\n    [Fintype α] [DecidableEq α] (q : ℝ) (σ : Matrix α α ℂ) : ℝ :=\n  (TsallisWeightedContractivity.purity q σ - 1) / (1 - q)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "D_q^\\Phi(\\sigma)=\\frac{S_q(\\Phi(\\sigma))-S_q(\\sigma)}{T_q(\\sigma)}",
+      "id": "disturbance",
+      "lean_fragment": "  (TsallisWeightedContractivity.entropy q measured -\n    TsallisWeightedContractivity.entropy q original) /\n    TsallisWeightedContractivity.purity q original",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\pi_q^\\Phi(\\sigma)=\\frac{T_q(\\Phi(\\sigma))}{T_q(\\sigma)}.",
+      "id": "weight",
+      "lean_fragment": "  TsallisWeightedContractivity.purity q measured / TsallisWeightedContractivity.purity q original",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For complete rank-one orthogonal projector families $(P_i)_i$ on $H_A$ and $(Q_j)_j$ on $H_B$, define the two channels by summing over all outcomes, without postselection.\n\n$$\n\\Pi^A(X)=\\sum_i(P_i\\otimes I_B)X(P_i\\otimes I_B),\\qquad\n\\Pi^B(X)=\\sum_j(I_A\\otimes Q_j)X(I_A\\otimes Q_j).\n$$",
+      "id": "unread-local-measurements",
+      "lean_fragment": "noncomputable def TsallisWeightedContractivity.rankOneProjector {α : Type}\n    [Fintype α] (v : α → ℂ) : Matrix α α ℂ :=\n  vecMulVec v (star v)\n\nnoncomputable def TsallisWeightedContractivity.unreadState {α κ : Type}\n    [Fintype α] [Fintype κ] (P : κ → Matrix α α ℂ) (ρ : Matrix α α ℂ) : Matrix α α ℂ :=\n  ∑ k, P k * ρ * P k\n\nnoncomputable def TsallisWeightedContractivity.measureA {α β : Type}\n    [Fintype α] [DecidableEq α] [Fintype β] [DecidableEq β]\n    (u : Matrix.unitaryGroup α ℂ) (ρ : Matrix (α × β) (α × β) ℂ) :\n    Matrix (α × β) (α × β) ℂ :=\n  TsallisWeightedContractivity.unreadState\n    (fun i =>\n      TsallisWeightedContractivity.rankOneProjector (fun a => u a i) ⊗ₖ (1 : Matrix β β ℂ)) ρ\n\nnoncomputable def TsallisWeightedContractivity.measureB {α β : Type}\n    [Fintype α] [DecidableEq α] [Fintype β] [DecidableEq β]\n    (v : Matrix.unitaryGroup β ℂ) (ρ : Matrix (α × β) (α × β) ℂ) :\n    Matrix (α × β) (α × β) ℂ :=\n  TsallisWeightedContractivity.unreadState\n    (fun j =>\n      (1 : Matrix α α ℂ) ⊗ₖ TsallisWeightedContractivity.rankOneProjector (fun b => v b j)) ρ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The spaces $H_A$ and $H_B$ are finite-dimensional complex Hilbert spaces. The operator $\\rho$ on $H_A\\otimes H_B$ is positive semidefinite and satisfies $\\operatorname{Tr}\\rho=1$. The two local families each consist of mutually orthogonal rank-one projectors summing to the local identity. The real index satisfies $1<q<2$. In the notation of the source, the Tsallis parameter is $s=1$.",
+      "id": "quantified-domain",
+      "lean_fragment": "  ∀ q : ℝ, 1 < q → q < 2 →\n    ∀ (α β : Type) [Fintype α] [DecidableEq α] [Fintype β] [DecidableEq β]\n      (ρ : Matrix (α × β) (α × β) ℂ),\n      ρ.PosSemidef → ρ.trace = 1 →\n      ∀ (u : Matrix.unitaryGroup α ℂ) (v : Matrix.unitaryGroup β ℂ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\pi_q^{\\Pi^B}(\\rho)\\,D_q^{\\Pi^A}(\\Pi^B(\\rho)) &\\le D_q^{\\Pi^A}(\\rho),\\\\",
+      "id": "first-inequality-b-then-a",
+      "lean_fragment": "        let ρB := TsallisWeightedContractivity.measureB v ρ\n        let ρAfterBA := TsallisWeightedContractivity.measureA u ρB\n        let ρAfterAB := TsallisWeightedContractivity.measureB v ρA\n        (TsallisWeightedContractivity.weight q ρB ρ *\n          TsallisWeightedContractivity.disturbance q ρAfterBA ρB ≤\n          TsallisWeightedContractivity.disturbance q ρA ρ) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\pi_q^{\\Pi^A}(\\rho)\\,D_q^{\\Pi^B}(\\Pi^A(\\rho)) &\\le D_q^{\\Pi^B}(\\rho).",
+      "id": "second-inequality-a-then-b",
+      "lean_fragment": "        (TsallisWeightedContractivity.weight q ρA ρ *\n          TsallisWeightedContractivity.disturbance q ρAfterAB ρA ≤\n          TsallisWeightedContractivity.disturbance q ρB ρ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-dfdb2810cb3d608c1414f900ec26f1d875eb93c2",
+  "reading": {
+    "en": {
+      "contribution": "The target states both fixed-measurement comparisons for the Tsallis open interval in arbitrary finite local dimensions. Establishing the comparisons would give the sufficient condition for Eq. (38) in this interval.",
+      "credit": "G. M. Bosyk, G. Bellomo, S. Zozor, M. Portesi and P. W. Lamberti gave the inequalities in §II.D and reported the two-qubit numerical observation in Fig. 1. They derived the endpoint cases using the contractivity results cited in their references [39] and [40].",
+      "motivation": "A fixed measurement on one subsystem disturbs the state. The question is whether an unread measurement on the other subsystem can increase that disturbance when both are expressed in units of the original purity.",
+      "statement": "For a density operator $\\sigma$, use spectral powers in the following definitions. Here $\\Phi$ denotes a local projective measurement channel and $S_q$ is the Tsallis entropy.\n\n$$\nT_q(\\sigma)=\\operatorname{Tr}(\\sigma^q),\\qquad S_q(\\sigma)=\\frac{T_q(\\sigma)-1}{1-q},\n\\qquad\nD_q^\\Phi(\\sigma)=\\frac{S_q(\\Phi(\\sigma))-S_q(\\sigma)}{T_q(\\sigma)},\\qquad\n\\pi_q^\\Phi(\\sigma)=\\frac{T_q(\\Phi(\\sigma))}{T_q(\\sigma)}.\n$$\n\nFor complete rank-one orthogonal projector families $(P_i)_i$ on $H_A$ and $(Q_j)_j$ on $H_B$, define the two channels by summing over all outcomes, without postselection.\n\n$$\n\\Pi^A(X)=\\sum_i(P_i\\otimes I_B)X(P_i\\otimes I_B),\\qquad\n\\Pi^B(X)=\\sum_j(I_A\\otimes Q_j)X(I_A\\otimes Q_j).\n$$\n\nDo both weighted local contractivity inequalities hold for every real $q\\in(1,2)$, every bipartite density operator $\\rho$ in arbitrary finite local dimensions, and every such pair of projective measurements?\n\n$$\n\\begin{aligned}\n\\pi_q^{\\Pi^B}(\\rho)\\,D_q^{\\Pi^A}(\\Pi^B(\\rho)) &\\le D_q^{\\Pi^A}(\\rho),\\\\\n\\pi_q^{\\Pi^A}(\\rho)\\,D_q^{\\Pi^B}(\\Pi^A(\\rho)) &\\le D_q^{\\Pi^B}(\\rho).\n\\end{aligned}\n$$",
+      "title": "Weighted local contractivity of Tsallis disturbances for 1 < q < 2"
+    },
+    "zh": {
+      "contribution": "冻结目标在任意有限局域维数和 Tsallis 开区间保留两个固定测量方向。两式若成立，即给出该区间内论文式（38）成立的充分条件。",
+      "credit": "Bosyk、Bellomo、Zozor、Portesi 和 Lamberti 在第 II.D 节给出两条不等式，图 1 报告双量子比特抽样结果，并在式（43）之后依据文献 [39] 和 [40] 的收缩性质处理两个端点。",
+      "motivation": "用原态广义纯度作为共同尺度，考察在另一子系统上忽略结果的局域测量是否会增大一侧固定测量造成的扰动。",
+      "statement": "对密度算子 $\\sigma$，用谱幂作如下定义。其中 $\\Phi$ 表示局域投影测量信道，$S_q$ 为 Tsallis 熵。\n\n$$\nT_q(\\sigma)=\\operatorname{Tr}(\\sigma^q),\\qquad S_q(\\sigma)=\\frac{T_q(\\sigma)-1}{1-q},\n\\qquad\nD_q^\\Phi(\\sigma)=\\frac{S_q(\\Phi(\\sigma))-S_q(\\sigma)}{T_q(\\sigma)},\\qquad\n\\pi_q^\\Phi(\\sigma)=\\frac{T_q(\\Phi(\\sigma))}{T_q(\\sigma)}.\n$$\n\n设 $(P_i)_i$ 和 $(Q_j)_j$ 分别是 $H_A$ 和 $H_B$ 上的完备秩一正交投影族。对所有测量结果求和，不作后选择，得到两个信道。\n\n$$\n\\Pi^A(X)=\\sum_i(P_i\\otimes I_B)X(P_i\\otimes I_B),\\qquad\n\\Pi^B(X)=\\sum_j(I_A\\otimes Q_j)X(I_A\\otimes Q_j).\n$$\n\n对每个实数 $q\\in(1,2)$、任意有限局域维数的二体密度算子 $\\rho$ 和任意一对这样的局域投影测量，以下两条加权局域收缩不等式是否都成立？\n\n$$\n\\begin{aligned}\n\\pi_q^{\\Pi^B}(\\rho)\\,D_q^{\\Pi^A}(\\Pi^B(\\rho)) &\\le D_q^{\\Pi^A}(\\rho),\\\\\n\\pi_q^{\\Pi^A}(\\rho)\\,D_q^{\\Pi^B}(\\Pi^A(\\rho)) &\\le D_q^{\\Pi^B}(\\rho).\n\\end{aligned}\n$$",
+      "title": "1 < q < 2 时 Tsallis 扰动的加权局域收缩性"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-175121-F060-BosykTsallisWeightedLocalContractivity",
+  "review_scope": {
+    "boundary_cases": "The interval excludes the von Neumann limit at q = 1 and the Tsallis case q = 2 established after Eq. (43). Singular density matrices are included because q is positive, and zero-dimensional tensor spaces admit no trace-one matrix. One-dimensional factors are allowed.",
+    "correspondence": {
+      "conclusion": "The Lean conjunction places the B weight on the first inequality and the A weight on the second. Each weight is computed from the unmeasured input, and the right side is the corresponding disturbance on that input.",
+      "correspondence": "Unitary columns enumerate orthonormal bases and their outer products enumerate the complete rank-one projector families. Matrix Kronecker products and sums reproduce the unread channels of Eqs. (15) and (16).",
+      "definitions": "The target uses the real trace of the continuous functional calculus power for generalized purity. At s = 1 the source entropy, disturbance and weight give the displayed trace formulas.",
+      "hypotheses": "Both local spaces are arbitrary finite complex Hilbert spaces, the input is positive semidefinite with trace one, both measurements range over complete rank-one projective measurements, and q is strictly between 1 and 2.",
+      "reviewer": "site-review-veV_3ml9Pkj8IxldSe5LrgTNhsClPbtnVQu0sMSvJys",
+      "scope": "The all-dimensions formulation follows the setting of §§II.B and II.D. The Figure 1 caption reports a numerical observation on random two-qubit states and supplies the choice of interval. Proposition ownership stays with the paper authors for the inequalities and the reported observation.",
+      "source_statement": "The final sentence of the Figure 1 caption identifies the Tsallis interval. Equations (39) and (40) in §II.D supply the fixed-measurement claims, and §II.B supplies the finite-dimensional setting."
+    },
+    "dependencies": "The target uses Mathlib matrix operations, finite sums, unitary groups and continuous functional calculus. Its source dependence is Eqs. (2), (15)–(18), the weight following (31), and Eqs. (39)–(40).",
+    "domains": "The finite coordinate types model arbitrary finite dimensions of both complex local spaces. The space for the density matrix is indexed by their Cartesian product, and the two local unitaries are independently quantified.",
+    "nonvacuity": "For any q in the open interval, a rank-one basis state on two nonempty finite factors meets positivity and trace one, and the identity unitaries give complete measurements. The purity of every original or measured state is strictly positive because positivity and trace one leave a positive eigenvalue.",
+    "preparer": "site-publication-dfdb2810cb3d608c1414f900ec26f1d875eb93c2",
+    "reviewer": "site-review-veV_3ml9Pkj8IxldSe5LrgTNhsClPbtnVQu0sMSvJys",
+    "source_sha256": "7874dca6756e8f799845a881cf6fd42f04a50cb3009ed27829a9d9c704cac068",
+    "target_digest": "89e237ef7de189804ac285b1f08519e2580e489aacf1e0911a60906221754eb7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "G. M. Bosyk",
+      "G. Bellomo",
+      "S. Zozor",
+      "M. Portesi",
+      "P. W. Lamberti"
+    ],
+    "locator": "p. 8, Fig. 1 caption, last sentence, and shaded region of the left panel. “Interestingly, in the Tsallis case we have been unable to find a counterexample to the mentioned contractivity for q ∈ (1, 2) (shaded region of the left figure).” The inequalities are Eqs. (39)–(40) in §II.D, p. 7.",
+    "path": "README.md",
+    "prior_credit": "Bosyk, Bellomo, Zozor, Portesi and Lamberti formulated the two inequalities in §II.D. They derived the von Neumann case from relative-entropy contractivity and the Tsallis q = 2 case from Hilbert–Schmidt contractivity under projective measurements, citing refs. [39] and [40]. Figure 1 reports a numerical test on random two-qubit states and local projective measurements with no counterexample observed for Tsallis indices 1 < q < 2.",
+    "revision": "dfdb2810cb3d608c1414f900ec26f1d875eb93c2",
+    "sha256": "7874dca6756e8f799845a881cf6fd42f04a50cb3009ed27829a9d9c704cac068"
+  },
+  "source_digest": "7874dca6756e8f799845a881cf6fd42f04a50cb3009ed27829a9d9c704cac068",
+  "sources": {
+    "README.md": {
+      "sha256": "7874dca6756e8f799845a881cf6fd42f04a50cb3009ed27829a9d9c704cac068"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Kronecker ComplexOrder MatrixOrder\nopen Matrix\n\nnoncomputable def TsallisWeightedContractivity.purity {α : Type}\n    [Fintype α] [DecidableEq α] (q : ℝ) (σ : Matrix α α ℂ) : ℝ :=\n  (cfc (fun t : ℝ => t ^ q) σ).trace.re\n\nnoncomputable def TsallisWeightedContractivity.entropy {α : Type}\n    [Fintype α] [DecidableEq α] (q : ℝ) (σ : Matrix α α ℂ) : ℝ :=\n  (TsallisWeightedContractivity.purity q σ - 1) / (1 - q)\n\nnoncomputable def TsallisWeightedContractivity.rankOneProjector {α : Type}\n    [Fintype α] (v : α → ℂ) : Matrix α α ℂ :=\n  vecMulVec v (star v)\n\nnoncomputable def TsallisWeightedContractivity.unreadState {α κ : Type}\n    [Fintype α] [Fintype κ] (P : κ → Matrix α α ℂ) (ρ : Matrix α α ℂ) : Matrix α α ℂ :=\n  ∑ k, P k * ρ * P k\n\nnoncomputable def TsallisWeightedContractivity.measureA {α β : Type}\n    [Fintype α] [DecidableEq α] [Fintype β] [DecidableEq β]\n    (u : Matrix.unitaryGroup α ℂ) (ρ : Matrix (α × β) (α × β) ℂ) :\n    Matrix (α × β) (α × β) ℂ :=\n  TsallisWeightedContractivity.unreadState\n    (fun i =>\n      TsallisWeightedContractivity.rankOneProjector (fun a => u a i) ⊗ₖ (1 : Matrix β β ℂ)) ρ\n\nnoncomputable def TsallisWeightedContractivity.measureB {α β : Type}\n    [Fintype α] [DecidableEq α] [Fintype β] [DecidableEq β]\n    (v : Matrix.unitaryGroup β ℂ) (ρ : Matrix (α × β) (α × β) ℂ) :\n    Matrix (α × β) (α × β) ℂ :=\n  TsallisWeightedContractivity.unreadState\n    (fun j =>\n      (1 : Matrix α α ℂ) ⊗ₖ TsallisWeightedContractivity.rankOneProjector (fun b => v b j)) ρ\n\nnoncomputable def TsallisWeightedContractivity.disturbance {α : Type}\n    [Fintype α] [DecidableEq α] (q : ℝ) (measured original : Matrix α α ℂ) : ℝ :=\n  (TsallisWeightedContractivity.entropy q measured -\n    TsallisWeightedContractivity.entropy q original) /\n    TsallisWeightedContractivity.purity q original\n\nnoncomputable def TsallisWeightedContractivity.weight {α : Type}\n    [Fintype α] [DecidableEq α] (q : ℝ) (measured original : Matrix α α ℂ) : ℝ :=\n  TsallisWeightedContractivity.purity q measured / TsallisWeightedContractivity.purity q original\n\ndef wishpool_target_prop : Prop :=\n  ∀ q : ℝ, 1 < q → q < 2 →\n    ∀ (α β : Type) [Fintype α] [DecidableEq α] [Fintype β] [DecidableEq β]\n      (ρ : Matrix (α × β) (α × β) ℂ),\n      ρ.PosSemidef → ρ.trace = 1 →\n      ∀ (u : Matrix.unitaryGroup α ℂ) (v : Matrix.unitaryGroup β ℂ),\n        let ρA := TsallisWeightedContractivity.measureA u ρ\n        let ρB := TsallisWeightedContractivity.measureB v ρ\n        let ρAfterBA := TsallisWeightedContractivity.measureA u ρB\n        let ρAfterAB := TsallisWeightedContractivity.measureB v ρA\n        (TsallisWeightedContractivity.weight q ρB ρ *\n          TsallisWeightedContractivity.disturbance q ρAfterBA ρB ≤\n          TsallisWeightedContractivity.disturbance q ρA ρ) ∧\n        (TsallisWeightedContractivity.weight q ρA ρ *\n          TsallisWeightedContractivity.disturbance q ρAfterAB ρA ≤\n          TsallisWeightedContractivity.disturbance q ρB ρ)\n",
+    "state": "preparing",
+    "target_digest": "89e237ef7de189804ac285b1f08519e2580e489aacf1e0911a60906221754eb7"
+  },
+  "target_id": "proposition"
+}
